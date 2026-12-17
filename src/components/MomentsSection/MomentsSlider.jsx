@@ -45,20 +45,14 @@ function MomentsSlider({ nextStep }) {
     const swipeDistance = 70;
     const swipeVelocity = 400;
 
-    // Swipe RIGHT -> Next
-    if (
-      info.offset.x > swipeDistance ||
-      info.velocity.x > swipeVelocity
-    ) {
+    // Swipe LEFT → Next Card
+    if (info.offset.x < -swipeDistance || info.velocity.x < -swipeVelocity) {
       nextCard();
       return;
     }
 
-    // Swipe LEFT -> Previous
-    if (
-      info.offset.x < -swipeDistance ||
-      info.velocity.x < -swipeVelocity
-    ) {
+    // Swipe RIGHT → Previous Card
+    if (info.offset.x > swipeDistance || info.velocity.x > swipeVelocity) {
       previousCard();
     }
   };
@@ -69,10 +63,10 @@ function MomentsSlider({ nextStep }) {
 
   const cardVariants = {
     enter: (direction) => ({
-      x: direction >= 0 ? -80 : 80,
+      x: direction >= 0 ? 80 : -80,
       opacity: 0,
       scale: 0.92,
-      rotate: direction >= 0 ? -2 : 2,
+      rotate: direction >= 0 ? 2 : -2,
     }),
 
     center: {
@@ -83,10 +77,10 @@ function MomentsSlider({ nextStep }) {
     },
 
     exit: (direction) => ({
-      x: direction >= 0 ? 100 : -100,
+      x: direction >= 0 ? -100 : 100,
       opacity: 0,
       scale: 0.92,
-      rotate: direction >= 0 ? 2 : -2,
+      rotate: direction >= 0 ? -2 : 2,
     }),
   };
 
@@ -195,10 +189,7 @@ function MomentsSlider({ nextStep }) {
             rounded-3xl
           "
         >
-          <AnimatePresence
-            mode="wait"
-            custom={direction}
-          >
+          <AnimatePresence mode="wait" custom={direction}>
             <motion.div
               key={currentIndex}
               custom={direction}
@@ -206,27 +197,20 @@ function MomentsSlider({ nextStep }) {
               initial="enter"
               animate="center"
               exit="exit"
-
               drag="x"
-
               dragConstraints={{
                 left: 0,
                 right: 0,
               }}
-
               dragElastic={0.7}
-
               onDragEnd={handleDragEnd}
-
               transition={{
                 duration: 0.4,
                 ease: "easeOut",
               }}
-
               whileTap={{
                 cursor: "grabbing",
               }}
-
               className="
                 w-full
 
@@ -409,11 +393,9 @@ function MomentsSlider({ nextStep }) {
             <motion.div
               key={index}
               animate={{
-                width:
-                  currentIndex === index ? 20 : 7,
+                width: currentIndex === index ? 20 : 7,
 
-                opacity:
-                  currentIndex === index ? 1 : 0.4,
+                opacity: currentIndex === index ? 1 : 0.4,
               }}
               transition={{
                 duration: 0.3,
@@ -422,11 +404,7 @@ function MomentsSlider({ nextStep }) {
                 h-[7px]
                 rounded-full
 
-                ${
-                  currentIndex === index
-                    ? "bg-pink-500"
-                    : "bg-pink-300"
-                }
+                ${currentIndex === index ? "bg-pink-500" : "bg-pink-300"}
               `}
             />
           ))}
@@ -450,18 +428,18 @@ function MomentsSlider({ nextStep }) {
         {/* Swipe Hint */}
 
         {!showContinue && (
-            <motion.div
-              initial={{
-                opacity: 0,
-              }}
-              animate={{
-                opacity: 1,
-              }}
-              transition={{
-                delay: 0.8,
-                duration: 0.6,
-              }}
-              className="
+          <motion.div
+            initial={{
+              opacity: 0,
+            }}
+            animate={{
+              opacity: 1,
+            }}
+            transition={{
+              delay: 0.8,
+              duration: 0.6,
+            }}
+            className="
                 mt-2
                 flex
                 items-center
@@ -472,39 +450,39 @@ function MomentsSlider({ nextStep }) {
                 text-base
                 sm:text-lg
               "
+          >
+            {/* Left Arrow */}
+            <motion.span
+              animate={{
+                x: [0, -4, 0],
+              }}
+              transition={{
+                duration: 1.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
             >
-              {/* Left Arrow */}
-              <motion.span
-                animate={{
-                  x: [0, -4, 0],
-                }}
-                transition={{
-                  duration: 1.5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              >
-                ←
-              </motion.span>
+              ←
+            </motion.span>
 
-              <span>Swipe to explore</span>
+            <span>Swipe to explore</span>
 
-              {/* Right Arrow */}
-              <motion.span
-                animate={{
-                  x: [0, 4, 0],
-                }}
-                transition={{
-                  duration: 1.5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              >
-                →
-              </motion.span>
-            </motion.div>
+            {/* Right Arrow */}
+            <motion.span
+              animate={{
+                x: [0, 4, 0],
+              }}
+              transition={{
+                duration: 1.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            >
+              →
+            </motion.span>
+          </motion.div>
         )}
-        
+
         {/* ====================================
             LAST CARD MESSAGE
         ==================================== */}
